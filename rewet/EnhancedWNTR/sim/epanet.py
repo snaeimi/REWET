@@ -306,6 +306,7 @@ class EpanetSimulator(EpanetSimulator):
                 node_name = self._node_id_to_name[node_id]
                 if (self._number_of_connections[node_id] <= 1 and
                     node_name in not_isolate_junctions and
+                    self._wn.get_node(node_name)._emitter_coefficient and
                     self._wn.get_node(node_name).demand_timeseries_list[0].base_value == 0 
                     ):
                     
