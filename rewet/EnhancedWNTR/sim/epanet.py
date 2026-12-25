@@ -247,7 +247,7 @@ class EpanetSimulator(EpanetSimulator):
         self._prev_isolated_junctions=prev_isolated_junctions
         self._prev_isolated_links=prev_isolated_links
 
-        self._initialize_internal_graph()
+
         logger_level = logger.getEffectiveLevel()
 
         if logger_level <= logging.DEBUG:
@@ -264,6 +264,8 @@ class EpanetSimulator(EpanetSimulator):
                 link._is_isolated = False
             except:
                 pass
+        
+        self._initialize_internal_graph()
         node_indicator = np.ones(self._wn.num_nodes, dtype=self._int_dtype)
         check_for_isolated_junctions(self._source_ids, node_indicator, self._internal_graph.indptr,
                                      self._internal_graph.indices, self._internal_graph.data,
@@ -306,7 +308,7 @@ class EpanetSimulator(EpanetSimulator):
                 node_name = self._node_id_to_name[node_id]
                 if (self._number_of_connections[node_id] <= 1 and
                     node_name in not_isolate_junctions and
-                    self._wn.get_node(node_name)._emitter_coefficient and
+                    not self._wn.get_node(node_name)._emitter_coefficient and
                     self._wn.get_node(node_name).demand_timeseries_list[0].base_value == 0 
                     ):
                     
@@ -402,8 +404,7 @@ class EpanetSimulator(EpanetSimulator):
             cols.append(to_node_id)
             rows.append(to_node_id)
             cols.append(from_node_id)
-            if link_name == "L72378":
-                pass
+
             if link.initial_status == wntrfr.network.LinkStatus.Closed:
                 vals.append(0)
                 vals.append(0)
