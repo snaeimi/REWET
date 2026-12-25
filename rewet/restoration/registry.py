@@ -1254,7 +1254,7 @@ class Registry():
         active_nodal_damages = self.active_nodal_damages
         temp_active = active_nodal_damages.copy()
 
-        for virtual_demand_node in temp_active:
+        for virtual_demand_node in list(temp_active):
             if virtual_demand_node in isolated_nodes or temp_active[virtual_demand_node] in isolated_nodes:
                 temp_active.pop(virtual_demand_node)
 
