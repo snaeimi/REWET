@@ -7,6 +7,7 @@ Created on Sun Jan 31 21:54:19 2021
 
 from collections import OrderedDict
 import pandas as pd
+import copy
 
 class RestorationLog():
     def __init__(self, settings):
@@ -19,7 +20,9 @@ class RestorationLog():
         if self.settings["record_restoration_agent_logs"] == False:
             return
         
-        self.crew_history[time] = agent_table.copy()
+        agent_table = agent_table.copy()
+        agent_table['data'] = agent_table['data'].apply(copy.deepcopy)
+        self.crew_history[time] = agent_table
     
     def updateAgentLogBook(self, agent_table, time):
         if self.settings["record_restoration_agent_logs"] == False:
