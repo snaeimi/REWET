@@ -17,6 +17,8 @@ class HydraulicSimulation():
         self.nne_pressure_criteria = settings.process['nne_pressure_limit']
         # self.minimum_pressure      = 8
         # self.required_pressure     = 25
+        self.minimum_pressure      = settings['minimum_pressure']   # m
+        self.required_pressure     = settings['required_pressure']  # m
         self.current_stop_time     = current_stop_time
         self.worker_rank           = worker_rank
         
