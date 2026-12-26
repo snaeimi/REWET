@@ -52,7 +52,7 @@ class RestorationLog():
             return
         
         temp = pd.Series(data=[agent_name, node_name, entity, action, time, end_time, travel_time, effect_definition_name, method_name, iFinished], index=['Agent', 'Node', 'Entity', 'Action', 'Time', 'End_time', 'Travel_time', 'effect_definition_name', 'method_name', 'iFinished'])
-        self._agent_action_log_book = pd.concat([self._agent_action_log_book.transpose(), temp], axis=1).transpose()
+        self._agent_action_log_book = pd.concat([self._agent_action_log_book.transpose(), temp], axis=1, ignore_index=True).transpose()
     
     def addEndTimegentActionToLogBook(self, agent_name, time, modified_end_time):
         if self.settings["record_restoration_agent_logs"] == False:
