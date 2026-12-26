@@ -321,7 +321,7 @@ class Agents():
             temp.sort_index(inplace = True)
             temp.interpolate(method='index', inplace = True)
             return temp[time]
-    def getDefaultAvailabilityRatio(agent_type, self):
+    def getDefaultAvailabilityRatio(self, agent_type):
         if agent_type == "WQOperator" or agent_type == "WQWorker":
             return 0
         else:
