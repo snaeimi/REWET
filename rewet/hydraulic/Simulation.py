@@ -23,6 +23,9 @@ class HydraulicSimulation():
         self.worker_rank           = worker_rank
         
         self.wn.options.hydraulic.demand_model = "PDA"
+        self.wn.options.hydraulic.minimum_pressure  = self.minimum_pressure # added recently for teh hydraulic pressure parameters
+        self.wn.options.hydraulic.required_pressure = self.required_pressure # added recently for teh hydraulic pressure parameters
+        self.wn.options.hydraulic.pressure_exponent = settings['pressure_exponent'] # added recently for teh hydraulic pressure parameters
         
         temp_folder                = settings['temp_directory']
         temp_folder = resolve_path(temp_folder)
