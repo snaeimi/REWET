@@ -11,6 +11,7 @@ import time
 import logging
 import warnings
 import pandas as pd
+import random
 
 from rewet                            import Timeline
 from rewet import Damage
@@ -176,6 +177,11 @@ class Starter():
 
         """
         print(scenario_name + ' - ' + file_name + ' - ' + nodal_damage_file_name + ' - ' + str(pump_damage_file_name), flush=True)
+        
+        random_seed = settings.process.settings.get('random_seed')
+        if random_seed is not None:
+            random.seed(random_seed)
+        
         if worker_rank == None:
             if settings.process['number_of_proccessor'] > 1:
                 msg = ('for multiple proccessor analysis, '

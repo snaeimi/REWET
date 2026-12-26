@@ -78,6 +78,7 @@ class Process_Settings(base):
         #self.settings['job_assign_time_limit'     ]=None # time in seconds or None
         self.settings['maximun_worker_idle_time'  ] = 60
         self.settings['number_of_proccessor'      ] = 1
+        self.settings['random_seed'               ] = 0 # None = a different draw in each run
 
         self.settings['dmg_rst_data_save'         ] = True # TODO: remove
         self.settings['Parameter_override'        ] = True #'starter/settings.xlsx' #this is for settings sensitivity analysis
